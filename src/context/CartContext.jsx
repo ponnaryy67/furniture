@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const CartContext = createContext(null);
-const API = "http://127.0.0.1:8000/api";
+const API = (import.meta.env.VITE_API_URL || "http://localhost:4000") + "/api";
 
 function load(key) {
   try {

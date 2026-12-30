@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import qr from "../images/qr.jpg";
 
-const API = "http://127.0.0.1:8000/api";
+const API = (import.meta.env.VITE_API_URL || "http://localhost:4000") + "/api";
 
 const fields = [
   { key: "name", label: "Full name", type: "text", auto: "name" },

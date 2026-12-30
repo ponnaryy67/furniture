@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import IMAGE from "../images/furniture-login.jpg";
 
-const API = "http://127.0.0.1:8000/api";
+const API = (import.meta.env.VITE_API_URL || "http://localhost:4000") + "/api";
 
 const css = `
 .auth { position: fixed; inset: 0; z-index: 1000; display: grid;

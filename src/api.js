@@ -1,4 +1,4 @@
-const API = 'http://127.0.0.1:8000/api';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:4000') + '/api';
 
 export async function api(path, body) {
   const token = localStorage.getItem('token');
@@ -11,10 +11,9 @@ export async function api(path, body) {
     },
     body: body && JSON.stringify(body),
   });
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || 'Something went wrong');
   return data;
 }
-
 
 

@@ -6,15 +6,31 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import mysql from "mysql2/promise";
 
-const { JWT_SECRET, DB_PASSWORD = "", DB_USER = "root" } = process.env;
+const {
+  JWT_SECRET,
+  DB_HOST,
+  DB_PORT = 3306,
+  DB_USER = "root",
+  DB_PASSWORD = "",
+  DB_NAME = "furniture_db",
+  PORT = 4000,
+} = process.env;
 if (!JWT_SECRET) throw new Error("Set JWT_SECRET in .env");
 
 const db = mysql.createPool({
-  host: "localhost", user: DB_USER, password: DB_PASSWORD, database: "furniture_db",
+  host: DB_HOST || "localhost",
+  port: Number(DB_PORT),
+  user: DB_USER,
+  password: DB_PASSWORD,
+  database: DB_NAME,
+  // Online databases need SSL, local MySQL does not
+  ssl: DB_HOST && DB_HOST !== "localhost" ? { minVersion: "TLSv1.2" } : undefined,
 });
 
 const app = express();
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({
+  origin: ["http://localhost:5173", "https://furniture-h7ws.onrender.com"],
+}));
 app.use(express.json());
 
 const session = (u) => ({
@@ -55,20 +71,6 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
-app.get("/api/me", async (req, res) => {
-  try {
-    const token = req.headers.authorization?.split(" ")[1];
-    const { id } = jwt.verify(token, JWT_SECRET);
-    const [rows] = await db.execute(
-      "SELECT id, full_name, email FROM users WHERE id = ?", [id]
-    );
-    if (!rows[0]) return res.sendStatus(401);
-    res.json(rows[0]);
-  } catch {
-    res.sendStatus(401);
-  }
-});
-
 // Only allow logged-in users
 function auth(req, res, next) {
   try {
@@ -79,6 +81,19 @@ function auth(req, res, next) {
     res.sendStatus(401);
   }
 }
+
+app.get("/api/me", auth, async (req, res) => {
+  try {
+    const [rows] = await db.execute(
+      "SELECT id, full_name, email FROM users WHERE id = ?", [req.userId]
+    );
+    if (!rows[0]) return res.sendStatus(401);
+    res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.sendStatus(500);
+  }
+});
 
 app.post("/api/wishlist", auth, async (req, res) => {
   const { name, price, image } = req.body;
@@ -164,6 +179,8 @@ app.get("/api/banners", async (req, res) => {
   }
 });
 
-app.listen(4000, () => console.log("API: http://localhost:4000"));
+app.listen(PORT, () => console.log(`API running on port ${PORT}`));
+
+
 
 
