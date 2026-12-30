@@ -1,4 +1,4 @@
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:4000') + '/api';
+const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000') + '/api';
 
 export async function api(path, body) {
   const token = localStorage.getItem('token');

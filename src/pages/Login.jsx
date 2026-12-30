@@ -1,7 +1,10 @@
+
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import IMAGE from "../images/furniture-login.jpg";
 
-const API = (import.meta.env.VITE_API_URL || "http://localhost:4000") + "/api";
+const API =
+  (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000") + "/api";
 
 const css = `
 .auth { position: fixed; inset: 0; z-index: 1000; display: grid;
@@ -43,17 +46,21 @@ const css = `
 `;
 
 export default function AuthGate({ children }) {
-  // តែងតែចាប់ផ្ដើមជា false រាល់ពេលបើក/refresh website ដើម្បីឱ្យចេញ login form ភ្លាម
+  const navigate = useNavigate();
+
   const [unlocked, setUnlocked] = useState(false);
   const [mode, setMode] = useState("login");
+
   const [form, setForm] = useState({
     full_name: "",
     email: "ponnary.wu@gmail.com",
     password: "",
   });
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
   const [loggedOut, setLoggedOut] = useState(
     () => sessionStorage.getItem("loggedOut") === "1"
   );
@@ -64,17 +71,29 @@ export default function AuthGate({ children }) {
         setUnlocked(false);
       }
     };
+
     window.addEventListener("auth-changed", onAuthChanged);
-    return () => window.removeEventListener("auth-changed", onAuthChanged);
+
+    return () => {
+      window.removeEventListener("auth-changed", onAuthChanged);
+    };
   }, []);
 
-  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const change = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   async function submit(e) {
     e.preventDefault();
+
     if (loading) return;
+
     setError("");
     setLoading(true);
+
     try {
       const res = await fetch(`${API}/${mode}`, {
         method: "POST",
@@ -84,19 +103,48 @@ export default function AuthGate({ children }) {
         },
         body: JSON.stringify(form),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) return setError(data.message || `Request failed (${res.status})`);
-      if (!data.token) return setError("No token returned from server");
 
-      localStorage.setItem("token", data.token);
-      if (data.user) {
-        localStorage.setItem("user", JSON.stringify(data.user));
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setError(data.message || `Request failed (${res.status})`);
+        return;
       }
+
+      if (!data.token) {
+        setError("No token returned from server");
+        return;
+      }
+
+      if (!data.user || !data.user.role) {
+        setError("User role not found from server");
+        return;
+      }
+
+      // Save token and user
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
       sessionStorage.removeItem("loggedOut");
       setLoggedOut(false);
-      setUnlocked(true);
+
       window.dispatchEvent(new Event("auth-changed"));
-    } catch {
+
+      // Redirect according to role
+      if (data.user.role === "admin") {
+        setUnlocked(true);
+        navigate("/admin", { replace: true });
+      } else if (data.user.role === "customer") {
+        setUnlocked(true);
+        navigate("/home", { replace: true });
+      } else {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setError("Unknown user role");
+      }
+
+    } catch (err) {
+      console.error("Login error:", err);
       setError("Cannot connect to the server");
     } finally {
       setLoading(false);
@@ -114,11 +162,20 @@ export default function AuthGate({ children }) {
       <div className="auth-side">
         <form onSubmit={submit}>
           {loggedOut && (
-            <div className="success" role="status">✓ You have logged out successfully.</div>
+            <div className="success" role="status">
+              ✓ You have logged out successfully.
+            </div>
           )}
 
-          <h1>{isLogin ? "Welcome back" : "Create your account"}</h1>
-          <p>{isLogin ? "Log in to continue shopping." : "Sign up to start shopping."}</p>
+          <h1>
+            {isLogin ? "Welcome back" : "Create your account"}
+          </h1>
+
+          <p>
+            {isLogin
+              ? "Log in to continue shopping."
+              : "Sign up to start shopping."}
+          </p>
 
           {!isLogin && (
             <label>
@@ -132,6 +189,7 @@ export default function AuthGate({ children }) {
               />
             </label>
           )}
+
           <label>
             Email
             <input
@@ -144,6 +202,7 @@ export default function AuthGate({ children }) {
               required
             />
           </label>
+
           <label>
             Password
             <span className="password">
@@ -152,11 +211,14 @@ export default function AuthGate({ children }) {
                 type={showPassword ? "text" : "password"}
                 minLength={8}
                 placeholder="At least 8 characters"
-                autoComplete={isLogin ? "current-password" : "new-password"}
+                autoComplete={
+                  isLogin ? "current-password" : "new-password"
+                }
                 value={form.password}
                 onChange={change}
                 required
               />
+
               <button
                 type="button"
                 className="toggle"
@@ -167,11 +229,20 @@ export default function AuthGate({ children }) {
             </span>
           </label>
 
-          {error && <p className="error" role="alert">{error}</p>}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
 
           <button className="main" disabled={loading}>
-            {loading ? "Please wait..." : isLogin ? "Log in" : "Sign up"}
+            {loading
+              ? "Please wait..."
+              : isLogin
+              ? "Log in"
+              : "Sign up"}
           </button>
+
           <button
             type="button"
             className="switch"
@@ -180,12 +251,18 @@ export default function AuthGate({ children }) {
               setError("");
             }}
           >
-            {isLogin ? "No account? Sign up" : "Already have an account? Log in"}
+            {isLogin
+              ? "No account? Sign up"
+              : "Already have an account? Log in"}
           </button>
         </form>
       </div>
 
-      <img className="auth-photo" src={IMAGE} alt="Sofa in a living room" />
+      <img
+        className="auth-photo"
+        src={IMAGE}
+        alt="Sofa in a living room"
+      />
     </div>
   );
 }
