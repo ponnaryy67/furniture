@@ -1,0 +1,70 @@
+import { createContext, useContext, useEffect, useState } from "react";
+
+const CartContext = createContext(null);
+
+function loadCart() {
+  try {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  } catch {
+    return [];
+  }
+}
+
+export function CartProvider({ children }) {
+  const [cart, setCart] = useState(loadCart);
+
+  // keep the cart after page refresh
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
+
+  // products are matched by name, because ids repeat in each row
+  const addToCart = (product, qty = 1) =>
+    setCart((list) =>
+      list.some((x) => x.name === product.name)
+        ? list.map((x) => (x.name === product.name ? { ...x, qty: x.qty + qty } : x))
+        : [...list, { name: product.name, price: product.price, image: product.image, qty }],
+    );
+
+  const count = cart.reduce((sum, x) => sum + x.qty, 0);
+
+  return (
+    <CartContext.Provider value={{ cart, count, addToCart }}>
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+export const useCart = () => useContext(CartContext);
+
+// red number on the basket icon
+export function CartBadge() {
+  const { count } = useCart();
+  if (count === 0) return null;
+
+  return (
+    <span
+      style={{
+        position: "absolute",
+        top: -8,
+        right: -10,
+        minWidth: 18,
+        height: 18,
+        padding: "0 5px",
+        boxSizing: "border-box",
+        borderRadius: 999,
+        background: "#d64550",
+        color: "#fff",
+        fontSize: 11,
+        fontWeight: 700,
+        lineHeight: "18px",
+        textAlign: "center",
+      }}
+    >
+      {count}
+    </span>
+  );
+}
+
+
+

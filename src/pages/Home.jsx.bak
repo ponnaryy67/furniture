@@ -1,0 +1,561 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+
+import catHome from "../images/furni-home.jpg";
+import catLiving from "../images/furni-living.jpg";
+import catBed from "../images/furni-bed.jpg";
+import catDining from "../images/furni-dining.jpg";
+import catOffice from "../images/furni-office.jpg";
+import catKitchen from "../images/furni-kitchen.jpg";
+import catDecorative from "../images/decor.jpg";
+
+import sofa1 from "../images/sofa1.jpg";
+import sofa2 from "../images/sofa2.jpg";
+import sofa3 from "../images/sofa3.jpg";
+import sofa4 from "../images/sofa4.jpg";
+
+//  details 1row
+import sofa1Side from "../images/sofa1-side.jpg";
+import sofa1Back from "../images/sofa1-back.jpg";
+import sofa1Detail from "../images/sofa1-detail.jpg";
+
+import seat2a from "../images/2-seat-1.jpg";
+import seat2b from "../images/2-seat-2.jpg";
+import seat2c from "../images/2-seat-3.jpg";
+
+import seat3a from "../images/seat3a.jpg";
+import seat3b from "../images/seat3b.jpg";
+import seat3c from "../images/seat3c.jpg";
+
+import loveset1 from "../images/loveset1.jpg";
+import loveset2 from "../images/loveset2.jpg";
+import loveset3 from "../images/loveset3.jpg";
+
+import chair1 from "../images/chair1.jpg";
+import chair2 from "../images/chair2.jpg";
+import chair3 from "../images/chair3.jpg";
+import chair4 from "../images/chair4.jpg";
+import chair5 from "../images/chair5.jpg";
+import chair6 from "../images/chair6.jpg";
+import chair7 from "../images/chair7.jpg";
+import chair8 from "../images/chair8.jpg";
+
+//  details 2row
+import armchair1 from "../images/armchair1.jpg";
+import armchair2 from "../images/armchair2.jpg";
+import armchair3 from "../images/armchair3.jpg";
+
+import dining9 from "../images/dining9.jpg";
+import dining10 from "../images/dining10.jpg";
+import dining11 from "../images/dining11.jpg";
+
+import lounge1 from "../images/lounge1.jpg";
+import lounge2 from "../images/lounge2.jpg";
+import lounge3 from "../images/lounge3.jpg";
+
+import grayarm1 from "../images/gray-arm1.jpg";
+import grayarm2 from "../images/gray-arm2.jpg";
+import grayarm3 from "../images/gray-arm3.jpg";
+
+//  details 3row
+import cream1 from "../images/cream1.jpg";
+import cream2 from "../images/cream2.jpg";
+import cream3 from "../images/cream3.jpg";
+
+import tufted1 from "../images/tufted1.jpg";
+import tufted2 from "../images/tufted2.jpg";
+import tufted3 from "../images/tufted3.jpg";
+
+import sage1 from "../images/sage1.jpg";
+import sage2 from "../images/sage2.jpg";
+import sage3 from "../images/sage3.jpg";
+
+import mint1 from "../images/mint1.jpg";
+import mint2 from "../images/mint2.jpg";
+import mint3 from "../images/mint3.jpg";
+
+import table1 from "../images/table1.jpg";
+import table2 from "../images/table2.jpg";
+import table3 from "../images/table3.jpg";
+import table4 from "../images/table4.jpg";
+
+//  details 4row
+import side1 from "../images/side1.jpg";
+import side2 from "../images/side2.jpg";
+import side3 from "../images/side3.jpg";
+
+import fluted1 from "../images/fluted1.jpg";
+import fluted2 from "../images/fluted2.jpg";
+import fluted3 from "../images/fluted3.jpg";
+
+import star1 from "../images/star1.jpg";
+import star2 from "../images/star2.jpg";
+import star3 from "../images/star3.jpg";
+
+import round1 from "../images/round1.jpg";
+import round2 from "../images/round2.jpg";
+import round3 from "../images/round3.jpg";
+
+import lap1 from "../images/lap1.jpg";
+import lap2 from "../images/lap2.jpg";
+import lap3 from "../images/lap3.jpg";
+import lap4 from "../images/lap4.jpg";
+
+//  details 5row
+import stained1 from "../images/stained1.jpg";
+import stained2 from "../images/stained2.jpg";
+import stained3 from "../images/stained3.jpg";
+
+import pleated1 from "../images/pleated1.jpg";
+import pleated2 from "../images/pleated2.jpg";
+import pleated3 from "../images/pleated3.jpg";
+
+import classic1 from "../images/classic1.jpg";
+import classic2 from "../images/classic2.jpg";
+import classic3 from "../images/classic3.jpg";
+
+import floral1 from "../images/floral1.jpg";
+import floral2 from "../images/floral2.jpg";
+import floral3 from "../images/floral3.jpg";
+
+import accessories1 from "../images/accessories1.jpg";
+import accessories2 from "../images/accessories2.jpg";
+import accessories3 from "../images/accessories3.jpg";
+import accessories4 from "../images/accessories4.jpg";
+
+//  details 6row
+import lavender1 from "../images/lavender1.jpg";
+import lavender2 from "../images/lavender2.jpg";
+import lavender3 from "../images/lavender3.jpg";
+
+import whitecaremic1 from "../images/white-caremic1.jpg";
+import whitecaremic2 from "../images/white-caremic2.jpg";
+import whitecaremic3 from "../images/white-caremic3.jpg";
+
+import pinkglass1 from "../images/pink-glass1.jpg";
+import pinkglass2 from "../images/pink-glass2.jpg";
+import pinkglass3 from "../images/pink-glass3.jpg";
+
+import lily1 from "../images/lily1.jpg";
+import lily2 from "../images/lily2.jpg";
+import lily3 from "../images/lily3.jpg";
+
+const categories = [
+  { name: "Home", image: catHome, icon: "home", to: "/" },
+  { name: "Living Room", image: catLiving, icon: "sofa", to: "/living" },
+  { name: "Bedroom", image: catBed, icon: "bed", to: "/bedroom" },
+  { name: "Dining Room", image: catDining, icon: "dining", to: "/dining" },
+  { name: "Office", image: catOffice, icon: "office", to: "/office" },
+  { name: "Kitchen", image: catKitchen, icon: "kitchen", to: "/kitchen" },
+  { name: "Decorative", image: catDecorative, icon: "decorative", to: "/decorative" },
+];
+
+const item = (id, name, category, price, rating, image, more) => ({
+  id,
+  name,
+  category,
+  price,
+  rating,
+  image,
+  images: more && [image, ...more],
+});
+
+const rows = [
+  {
+    title: "New Arrivals",
+    tag: "New",
+    items: [
+      item(1, "Modern Sofa", "New Arrivals", 599, 4.8, sofa1, [sofa1Side, sofa1Back, sofa1Detail]),
+      item(2, "2-Seat Sofa", "New Arrivals", 449, 4.8, sofa2, [seat2a, seat2b, seat2c]),
+      item(3, "3-Seat Sofa", "New Arrivals", 649, 4.8, sofa3, [seat3a, seat3b, seat3c]),
+      item(4, "Cream Tufted Loveseat", "New Arrivals", 399, 4.8, sofa4, [loveset1, loveset2, loveset3]),
+    ],
+  },
+  {
+    title: "Best Sellers",
+    tag: "Hot",
+    items: [
+      item(1, "Accent Armchair", "Best Sellers", 229, 4.9, chair1, [armchair1, armchair2, armchair3]),
+      item(2, "Dining Chair", "Best Sellers", 89, 4.7, chair2, [dining9, dining10, dining11]),
+      item(3, "Lounge Armchair", "Best Sellers", 249, 4.8, chair3, [lounge1, lounge2, lounge3]),
+      item(4, "Grey Armchair", "Best Sellers", 219, 4.9, chair4, [grayarm1, grayarm2, grayarm3]),
+    ],
+  },
+  {
+    title: "Living Room Favorites",
+    tag: "Top",
+    items: [
+      item(1, "Cream Armchair", "Favorites", 279, 4.9, chair5, [cream1, cream2, cream3]),
+      item(2, "Tufted Armchair", "Favorites", 299, 4.8, chair6, [tufted1, tufted2, tufted3]),
+      item(3, "Sage Armchair", "Favorites", 239, 4.7, chair7, [sage1, sage2, sage3]),
+      item(4, "Mint Armchair", "Favorites", 219, 4.8, chair8, [mint1, mint2, mint3]),
+    ],
+  },
+  {
+    title: "Bedroom Essentials",
+    tag: "New",
+    items: [
+      item(1, "Pedestal Side Table", "Essentials", 159, 4.9, table1, [side1, side2, side3]),
+      item(2, "Fluted Drum Table", "Essentials", 129, 4.6, table2, [fluted1, fluted2, fluted3]),
+      item(3, "Starburst Accent Table", "Essentials", 289, 4.7, table3, [star1, star2, star3]),
+      item(4, "Round Wood Table", "Essentials", 249, 4.8, table4, [round1, round2, round3]),
+    ],
+  },
+  {
+    title: "Dining Collection",
+    tag: "Sale",
+    items: [
+      item(1, "Stained Glass Lamp", "collection", 89, 4.8, lap1, [stained1, stained2, stained3]),
+      item(2, "Pleated Shade Lamp", "collection", 65, 4.7, lap2, [pleated1, pleated2, pleated3]),
+      item(3, "Classic Table Lamp", "collection", 59, 4.6, lap3, [classic1, classic2, classic3]),
+      item(4, "Floral Shade Lamp", "collection", 75, 4.8, lap4, [floral1, floral2, floral3]),
+    ],
+  },
+  {
+    title: "Office Picks",
+    tag: "Top",
+    items: [
+      item(1, "Lavender Planter Vase", "Office Picks", 29, 4.8, accessories1, [lavender1, lavender2, lavender3]),
+      item(2, "White Ceramic Vase", "Office Picks", 35, 4.7, accessories2, [whitecaremic1, whitecaremic2, whitecaremic3]),
+      item(3, "Pink Glass Vase", "Office Picks", 39, 4.6, accessories3, [pinkglass1, pinkglass2, pinkglass3]),
+      item(4, "Lily Floral Vase", "Office Picks", 45, 4.7, accessories4, [lily1, lily2, lily3]),
+    ],
+  },
+];
+
+const css = `
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ---------- CATEGORIES ---------- */
+.cats { background:#fbf8f3; padding:100px 0 40px; font-family:"Poppins","Segoe UI",system-ui,sans-serif; color:#2f2a25; }
+.cats-inner, .arrivals-inner { max-width:1800px; margin:0 auto; padding:0 clamp(20px,3.5vw,64px); }
+.cats-title { display:flex; align-items:center; gap:28px; margin:0 0 40px; font-size:clamp(24px,2.2vw,34px); font-weight:600; text-align:center; }
+.cats-title::before, .cats-title::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(47,42,37,0),rgba(47,42,37,0.28)); }
+.cats-title::after { transform:scaleX(-1); }
+.cats-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:clamp(14px,1.6vw,28px); }
+.cat-card { display:block; padding:12px 12px 0; background:#fff; border-radius:22px; box-shadow:0 3px 14px rgba(60,45,30,0.1); color:inherit; text-decoration:none; transition:transform .25s ease, box-shadow .25s ease; }
+.cat-card:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(60,45,30,0.12); }
+.cat-card:focus-visible { outline:2px solid #3f6150; outline-offset:3px; }
+.cat-img { overflow:hidden; border-radius:16px; aspect-ratio:1/1; background:#efe6d8; }
+.cat-img img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.cat-card:hover .cat-img img { transform:scale(1.03); }
+.cat-badge { position:relative; display:grid; place-items:center; width:42px; height:42px; margin:-21px auto 0; background:#fff; border:1px solid #e7dece; border-radius:50%; color:#3f6150; box-shadow:0 2px 6px rgba(0,0,0,0.14); }
+.cat-badge svg { width:20px; height:20px; }
+.cat-name { display:block; padding:12px 4px 20px; font-size:clamp(15px,1.15vw,19px); font-weight:600; text-align:center; }
+
+/* ---------- PRODUCT ROWS ---------- */
+.rows { background:#fbf8f3; padding-bottom:88px; }
+.arrivals { padding:96px 0 0; font-family:"Poppins","Segoe UI",system-ui,sans-serif; color:#2f2a25; }
+.rows .arrivals:first-child { padding-top:80px; }
+.arrivals-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
+.arrivals-title { margin:0; font-size:clamp(20px,1.6vw,26px); font-weight:600; }
+.products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(16px,1.8vw,32px); }
+.product-card { position:relative; display:flex; flex-direction:column; padding:10px; background:#fdfaf4; border:1px solid #f1e9da; border-radius:24px; box-shadow:0 2px 12px rgba(60,45,30,0.04); transition:transform .3s ease, box-shadow .3s ease; }
+.product-card:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(60,45,30,0.09); }
+.product-media { position:relative; overflow:hidden; border-radius:18px; aspect-ratio:4/3; background:#f7f2e8; }
+.product-media img { display:block; width:100%; height:100%; padding:18px; box-sizing:border-box; object-fit:contain; mix-blend-mode:multiply; }
+.product-tag { position:absolute; top:12px; left:12px; padding:5px 12px; border-radius:999px; background:#3f6150; color:#fff; font-size:11px; font-weight:600; letter-spacing:.5px; }
+.wish-btn { position:absolute; top:10px; right:10px; display:grid; place-items:center; width:36px; height:36px; padding:0; border:none; border-radius:50%; background:rgba(255,255,255,0.75); color:#2f2a25; backdrop-filter:blur(4px); cursor:pointer; transition:transform .2s, color .2s, background .2s; }
+.wish-btn:hover { transform:scale(1.12); background:#fff; }
+.wish-btn.on { color:#d64550; }
+.wish-btn.on svg { fill:currentColor; }
+.product-info { display:flex; flex-direction:column; padding:14px 10px 8px; }
+.product-cat { margin:0 0 4px; font-size:11px; font-weight:500; letter-spacing:1.2px; text-transform:uppercase; color:#8a8f7f; }
+.product-name { margin:0 0 8px; font-size:clamp(16px,1.2vw,19px); font-weight:600; color:#26332c; }
+.rating { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:500; color:#7c8580; }
+.stars { font-size:14px; letter-spacing:2px; line-height:1; background:linear-gradient(90deg,#e9a100 var(--pct),#d8cdb8 var(--pct)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.product-price { margin-top:12px; font-size:clamp(20px,1.6vw,24px); font-weight:700; color:#26332c; line-height:1; }
+.product-price small { font-size:.55em; font-weight:500; color:#8a8f7f; }
+.product-bottom { display:flex; align-items:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px dashed #e8dfcc; }
+.view-btn, .cart-btn { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border:1px solid transparent; border-radius:999px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background .2s, transform .15s; }
+.view-btn { background:#f5f1e6; border-color:#ddd3bf; color:#26332c; }
+.view-btn:hover { background:#ece5d3; }
+.cart-btn { background:#3f6150; color:#fff; }
+.cart-btn:hover, .cart-btn.added { background:#2f4b3d; }
+.cart-btn:active { transform:scale(.95); }
+.wish-btn:focus-visible, .view-btn:focus-visible, .cart-btn:focus-visible { outline:2px solid #3f6150; outline-offset:3px; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1200px) {
+  .cats-grid { grid-template-columns:repeat(4,1fr); }
+  .products-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:800px) {
+  .cats-grid { grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:560px) {
+  .cats { padding:36px 0 24px; }
+  .cats-title { gap:14px; margin-bottom:24px; }
+  .cats-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+  .rows .arrivals:first-child { padding-top:40px; }
+  .arrivals { padding-top:36px; }
+  .rows { padding-bottom:56px; }
+  .products-grid { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .cat-card, .cat-img img, .product-card { transition:none; }
+}
+`;
+
+/* ---------- ICONS ---------- */
+const icons = {
+  home: (
+    <>
+      <path d="M3 11l9-8 9 8" />
+      <path d="M5 10v10h14V10" />
+      <path d="M10 20v-6h4v6" />
+    </>
+  ),
+  sofa: (
+    <>
+      <path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" />
+      <path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z" />
+      <path d="M5 18v2M19 18v2" />
+    </>
+  ),
+  bed: (
+    <>
+      <path d="M3 18V6" />
+      <path d="M3 14h18v4" />
+      <path d="M21 14v-2a3 3 0 0 0-3-3h-7v5" />
+      <circle cx="7" cy="11" r="1.5" />
+    </>
+  ),
+  dining: (
+    <>
+      <path d="M5 3v5a2 2 0 0 0 4 0V3M7 11v10" />
+      <path d="M17 21V3c-2 2-3 5-3 8h3" />
+    </>
+  ),
+  office: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  ),
+  kitchen: (
+    <>
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M4 9h16" />
+      <circle cx="8" cy="6" r="0.6" />
+      <circle cx="12" cy="6" r="0.6" />
+      <rect x="8" y="12" width="8" height="6" rx="1" />
+    </>
+  ),
+  decorative: (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M12 15v6M9 21h6" />
+    </>
+  ),
+};
+
+const Svg = ({ children, size = 20, width = 2 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={width}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {children}
+  </svg>
+);
+
+const HeartIcon = () => (
+  <Svg size={19}>
+    <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z" />
+  </Svg>
+);
+
+const CartIcon = () => (
+  <Svg size={17}>
+    <path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6" />
+    <circle cx="10" cy="20.5" r="1.2" />
+    <circle cx="18" cy="20.5" r="1.2" />
+  </Svg>
+);
+
+const CheckIcon = () => (
+  <Svg size={17}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Svg>
+);
+
+/* ---------- SCROLL ANIMATION (fade-up) ---------- */
+function Reveal({ children, delay = 0 }) {
+  const ref = useRef(null);
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShow(entry.isIntersecting || entry.boundingClientRect.top < 0);
+      },
+      { rootMargin: "0px 0px -100px 0px" },
+    );
+
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const visible = show || reduceMotion;
+
+  return (
+    <div ref={ref}>
+      <div
+        style={{
+          opacity: visible ? 1 : 0,
+          transform: visible ? "none" : "translateY(100px)",
+          transition: reduceMotion
+            ? "none"
+            : `opacity .8s ease ${delay}ms, transform .8s ease ${delay}ms`,
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- ONE PRODUCT ROW ---------- */
+function ProductRow({ title, tag, items, index }) {
+  const [wished, setWished] = useState([]);
+  const [added, setAdded] = useState(null);
+  const titleId = `row-title-${index}`;
+
+  const toggleWish = (id) =>
+    setWished((list) =>
+      list.includes(id) ? list.filter((x) => x !== id) : [...list, id],
+    );
+
+  const addToCart = (id) => {
+    setAdded(id);
+    setTimeout(() => setAdded((cur) => (cur === id ? null : cur)), 1500);
+  };
+
+  return (
+    <section className="arrivals" aria-labelledby={titleId}>
+      <div className="arrivals-inner">
+        <Reveal>
+          <div className="arrivals-head">
+            <h2 className="arrivals-title" id={titleId}>
+              {title}
+            </h2>
+          </div>
+        </Reveal>
+
+        <div className="products-grid">
+          {items.map((p, i) => (
+            <Reveal key={p.id} delay={i * 150}>
+              <article className="product-card">
+                <div className="product-media">
+                  <img src={p.image} alt={p.name} />
+                  {tag && <span className="product-tag">{tag}</span>}
+                  <button
+                    type="button"
+                    className={`wish-btn ${wished.includes(p.id) ? "on" : ""}`}
+                    aria-label={`Add ${p.name} to wishlist`}
+                    aria-pressed={wished.includes(p.id)}
+                    onClick={() => toggleWish(p.id)}
+                  >
+                    <HeartIcon />
+                  </button>
+                </div>
+
+                <div className="product-info">
+                  <p className="product-cat">{p.category}</p>
+                  <h3 className="product-name">{p.name}</h3>
+
+                  <div className="rating">
+                    <span
+                      className="stars"
+                      style={{ "--pct": `${(p.rating / 5) * 100}%` }}
+                      aria-hidden="true"
+                    >
+                      ★★★★★
+                    </span>
+                    <span>{p.rating}</span>
+                  </div>
+
+                  {/* Price is above the dashed line */}
+                  <span className="product-price">
+                    ${p.price}
+                    <small>.00</small>
+                  </span>
+
+                  {/* View on the left, Add to Cart on the right */}
+                  <div className="product-bottom">
+                    <Link to="/product" state={{ product: p }} className="view-btn">
+                      View
+                    </Link>
+                    <button
+                      type="button"
+                      className={`cart-btn ${added === p.id ? "added" : ""}`}
+                      onClick={() => addToCart(p.id)}
+                    >
+                      {added === p.id ? <CheckIcon /> : <CartIcon />}
+                      {added === p.id ? "Added" : "Add to Cart"}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- HOME ---------- */
+export default function Home() {
+  return (
+    <>
+      <style>{css}</style>
+
+      <section className="cats" aria-labelledby="cats-title">
+        <div className="cats-inner">
+          <h2 className="cats-title" id="cats-title">
+            Shop by Category
+          </h2>
+
+          <div className="cats-grid">
+            {categories.map((cat) => (
+              <Link key={cat.name} to={cat.to} className="cat-card">
+                <div className="cat-img">
+                  <img src={cat.image} alt={cat.name} />
+                </div>
+                <span className="cat-badge">
+                  <Svg size={16} width={1.8}>
+                    {icons[cat.icon]}
+                  </Svg>
+                </span>
+                <span className="cat-name">{cat.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="rows">
+        {rows.map((row, i) => (
+          <ProductRow
+            key={row.title}
+            index={i}
+            title={row.title}
+            tag={row.tag}
+            items={row.items}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
+
